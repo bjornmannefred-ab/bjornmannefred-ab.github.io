@@ -1,0 +1,172 @@
+/* SafeGuardian Legal Documents – clean, professional styling */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  color: #1a1a2e;
+  background: #fafbfc;
+  line-height: 1.7;
+}
+
+/* Header */
+header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+header .brand {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #0f4c81;
+  text-decoration: none;
+  border: none;
+}
+
+header .brand:hover {
+  color: #1a6fb5;
+}
+
+header .separator {
+  color: #cbd5e1;
+}
+
+header .doc-type {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* Main content */
+main {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+  color: #0f4c81;
+}
+
+.effective-date {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0 0 2.5rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 2.5rem 0 0.75rem;
+  color: #1a1a2e;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+a {
+  color: #0f4c81;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: #1a6fb5;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+th {
+  background: #f1f5f9;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #475569;
+}
+
+td {
+  vertical-align: top;
+}
+
+/* Section spacing */
+section {
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 1rem;
+}
+
+section:last-child {
+  border-bottom: none;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.85rem;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+}
+
+footer a {
+  color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  main {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  table {
+    font-size: 0.8rem;
+  }
+
+  th, td {
+    padding: 0.4rem 0.5rem;
+  }
+}

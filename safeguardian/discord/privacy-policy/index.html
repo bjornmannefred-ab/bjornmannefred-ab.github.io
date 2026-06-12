@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeGuardian – Privacy Policy</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/safeguardian/discord/legal.css">
+</head>
+<body>
+  <header>
+    <a href="/safeguardian/" class="brand">SafeGuardian</a>
+    <span class="separator">|</span>
+    <span class="doc-type">Privacy Policy</span>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="effective-date">Effective date: June 12, 2026</p>
+
+    <section>
+      <h2>1. Overview</h2>
+      <p>
+        SafeGuardian is designed with privacy as a foundational architectural principle —
+        not an afterthought. This policy describes how the SafeGuardian Discord integration
+        handles data when deployed on a Discord server.
+      </p>
+      <p>
+        <strong>In summary:</strong> SafeGuardian processes messages in real-time, retains
+        zero chat data, rejects personally identifiable information at the system boundary,
+        and pseudonymizes all user identifiers.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Data Controller</h2>
+      <p>
+        Björn Mannefred AB<br>
+        Jönköping, Sweden<br>
+        <a href="mailto:info@bjornmannefred.se">info@bjornmannefred.se</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>3. What Data We Process</h2>
+      <p>
+        When SafeGuardian is active on a Discord server, it reads messages posted in
+        designated <strong>public text channels only</strong>. The following data is
+        processed:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Processing</th>
+            <th>Retention</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Message text content</td>
+            <td>Analyzed in memory for behavioral patterns</td>
+            <td><strong>Zero retention</strong> — permanently discarded after analysis</td>
+          </tr>
+          <tr>
+            <td>Discord User IDs</td>
+            <td>One-way SHA-256 hashed with rotating daily salt</td>
+            <td><strong>Zero retention</strong> — only the irreversible hash is used transiently</td>
+          </tr>
+          <tr>
+            <td>Mentions &amp; custom emoji</td>
+            <td>Stripped/anonymized before analysis</td>
+            <td><strong>Zero retention</strong></td>
+          </tr>
+          <tr>
+            <td>Risk scores &amp; XAI metadata</td>
+            <td>Delivered to moderator channel</td>
+            <td>Retained by Discord as channel messages (server admin responsibility)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. What We Do NOT Collect</h2>
+      <p>SafeGuardian explicitly does <strong>not</strong> collect, store, or process:</p>
+      <ul>
+        <li>Email addresses, phone numbers, or IP addresses</li>
+        <li>Real names or other personally identifiable information</li>
+        <li>Direct messages or private channels</li>
+        <li>Voice chat or media attachments</li>
+        <li>User profiles, avatars, or account metadata</li>
+        <li>Message history or chat logs</li>
+      </ul>
+      <p>
+        The system actively <strong>rejects</strong> any data containing detected PII
+        at the API boundary (email patterns, phone numbers, etc.). This is enforced
+        at the architectural level, not merely by policy.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Pseudonymization</h2>
+      <p>
+        Discord User IDs are never stored or transmitted in their original form.
+        Before any processing occurs, each User ID is transformed into an irreversible
+        cryptographic hash using SHA-256 with a daily-rotating salt. This means:
+      </p>
+      <ul>
+        <li>The hash cannot be reversed to obtain the original Discord User ID.</li>
+        <li>The hash changes daily, preventing long-term tracking.</li>
+        <li>No mapping between hashes and real identities exists anywhere in the system.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Stateless Architecture</h2>
+      <p>
+        SafeGuardian uses a stateless processing architecture. Message content exists only
+        in volatile memory during the brief analysis window (typically under 100ms). Once
+        the risk assessment is produced and delivered:
+      </p>
+      <ul>
+        <li>The message text is permanently and irrecoverably discarded.</li>
+        <li>No database, log file, or backup contains the original text.</li>
+        <li>There is no technical capability to retrieve previously analyzed messages.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Legal Basis (GDPR Art. 6)</h2>
+      <p>
+        Processing is based on the <strong>legitimate interest</strong> (Art. 6(1)(f) GDPR)
+        of the server administrator to protect community members — particularly minors —
+        from grooming, harassment, and toxic behavior. This interest is balanced against
+        user privacy through:
+      </p>
+      <ul>
+        <li>Zero data retention (no lasting impact on privacy)</li>
+        <li>Pseudonymization of all identifiers</li>
+        <li>Processing limited to public channels only</li>
+        <li>No automated enforcement (human moderators decide all actions)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Data Subject Rights</h2>
+      <p>
+        Under GDPR, you have the right to access, rectify, or erase your personal data.
+        Due to SafeGuardian's zero-retention architecture:
+      </p>
+      <ul>
+        <li><strong>Right to erasure:</strong> Satisfied by design — no personal data is retained.</li>
+        <li><strong>Right to access:</strong> No personal data exists to disclose.</li>
+        <li><strong>Right to object:</strong> Contact your server administrator to request
+            exclusion from monitored channels, or contact us directly.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. International Transfers</h2>
+      <p>
+        All SafeGuardian processing occurs within the European Union. No message content
+        or user data is transferred outside the EU/EEA.
+      </p>
+    </section>
+
+    <section>
+      <h2>10. Children's Privacy</h2>
+      <p>
+        SafeGuardian's primary purpose is to <em>protect</em> minors from predatory behavior.
+        The system does not collect, store, or profile children's data. It analyzes
+        conversational patterns to detect threats against minors and alerts human moderators
+        who can intervene appropriately.
+      </p>
+    </section>
+
+    <section>
+      <h2>11. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy to reflect changes in our practices or applicable
+        law. Material changes will be communicated through SafeGuardian support channels.
+        The effective date at the top of this page indicates the latest revision.
+      </p>
+    </section>
+
+    <section>
+      <h2>12. Contact</h2>
+      <p>
+        For privacy inquiries or to exercise your rights:<br>
+        <a href="mailto:info@bjornmannefred.se">info@bjornmannefred.se</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Björn Mannefred AB · <a href="/safeguardian/discord/terms-of-service/">Terms of Service</a></p>
+  </footer>
+</body>
+</html>
