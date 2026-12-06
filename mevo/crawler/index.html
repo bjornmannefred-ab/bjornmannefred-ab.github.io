@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEVO-footprint – hämtaren i MEVO / the MEVO crawler</title>
+  <meta name="description" content="Vad MEVO-footprint hämtar, vilka regler den följer och hur du stänger ute den. What the MEVO-footprint crawler fetches, the rules it follows and how to opt out.">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/mevo/legal.css">
+</head>
+<body>
+  <header>
+    <span class="brand">MEVO</span>
+    <span class="separator">|</span>
+    <span class="doc-type">MEVO-footprint</span>
+  </header>
+
+  <main>
+    <p><a href="#svenska">Svenska</a> · <a href="#english" hreflang="en">English</a></p>
+
+    <article id="svenska">
+      <h1>MEVO-footprint, hämtaren i MEVO</h1>
+      <p class="effective-date">Senast ändrad 6 december 2026</p>
+
+      <section>
+        <p>
+          <strong>MEVO-footprint</strong> är hämtaren i MEVO, en tjänst för marknadsanalys som är under
+          utveckling och drivs av Björn Mannefred AB (org.nr 559566-4789). Den läser ett litet, fast urval publika
+          sidor på en webbplats och mäter struktur och fakta: titlar, rubriker, strukturerad data, robots.txt,
+          sitemaps och vissa svarshuvuden. Resultatet används för att analysera webbplatser åt de företag som
+          använder MEVO, både deras egna och andra webbplatser som de jämför sig med, och i MEVO:s egna
+          referensfall.
+        </p>
+        <p><strong>User-agent:</strong> <code>MEVO-footprint/1.0 (+https://bjornmannefred.se/mevo/crawler/)</code></p>
+      </section>
+
+      <section>
+        <h2>Vad vi respekterar</h2>
+        <ul>
+          <li><strong>robots.txt</strong> för <code>MEVO-footprint</code> och för <code>*</code>, enligt RFC 9309. Vi läser filen före varje hämtning och följer <code>Crawl-delay</code>.</li>
+          <li><strong>Förbehåll mot text- och datautvinning:</strong> TDMRep, som vi läser före varje hämtning, och <code>tdm-reservation</code>, <code>noai</code> och <code>noimageai</code> i meta-taggar och <code>X-Robots-Tag</code>, som vi kontrollerar på varje sida innan vi sparar något från den.</li>
+          <li><strong>Webbplatsens villkor.</strong> När en webbplats läggs till, och när vår granskning av den förnyas, letar vi i villkoren efter förbehåll mot textutvinning eller förbud mot automatiserad hämtning. Osäkra fall bedöms av en människa.</li>
+          <li><strong>Inloggning.</strong> Vi hämtar bara det som är publikt utan inloggning. Om robots.txt kräver inloggning eller nekar åtkomst (401 eller 403) hämtar vi inte webbplatsen. En sida som gör det hoppar vi över.</li>
+        </ul>
+        <p>Finns ett förbehåll för hela webbplatsen hämtar vi den inte, och de ögonblicksbilder vi har sparat från den raderas i hela MEVO. Gäller förbehållet en sida eller en del av webbplatsen sparar vi inget från den delen.</p>
+      </section>
+
+      <section>
+        <h2>Hur vi hämtar</h2>
+        <ul>
+          <li>En mätning läser högst 10 sidor, samma sidor varje gång. När en webbplats läggs till läser vi dessutom robots.txt, TDMRep, sitemaps och några sidor med villkor, högst 25 anrop.</li>
+          <li>Vi gör högst ett anrop var 5:e sekund per webbplats och hämtar högst 3 gånger per dygn, sammanlagt för alla som använder MEVO.</li>
+          <li>Vi hämtar en webbplats en gång och använder mätningen för alla som analyserar den.</li>
+          <li>Vi loggar inte in, fyller inte i formulär och hämtar inte bilder. Vi följer inga omdirigeringar till andra webbplatser och går inte igenom kataloger.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Vad vi sparar och hur länge</h2>
+        <ul>
+          <li>Fakta och struktur, men ingen brödtext. Vi sparar också titel och huvudrubrik som korta texter, högst 120 tecken, och bara från den senaste mätningen. Äldre mätningar har bara längden och ett kontrollvärde.</li>
+          <li>Vi sparar inga personuppgifter ur sidornas innehåll, med tre undantag: det företagsnamn som webbplatsen anger i strukturerad data, som för en enskild firma kan vara ägarens namn, titel och huvudrubrik, och andra namn i strukturerad data (till exempel på en tjänst eller en vanlig fråga). De två sista kan innehålla ett namn. Med en ordlista undviker vi att spara titlar, rubriker och sådana namn som tar upp till exempel hälsa, religion, politik, fackmedlemskap, sexualitet eller brott som text. En ordlista kan missa. Skriv till oss och ange sidan, så tar vi bort texten och slutar hämta sidan. Sidor om personer (personal, författare, karriär, kontakt) hämtas inte eller räknas bara.</li>
+          <li>Sidans råa innehåll finns bara medan analysen körs och raderas sedan automatiskt.</li>
+          <li>Ögonblicksbilder sparas högst 400 dagar. Bedömningar som räknats fram ur dem (tal och nivåer) kan finnas kvar i analyserna.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Personuppgifter (information enligt GDPR art. 14)</h2>
+        <ul>
+          <li><strong>Ansvarig:</strong> Björn Mannefred AB, org.nr 559566-4789, Jönköping, <a href="mailto:info@bjornmannefred.se">info@bjornmannefred.se</a>, är ansvarig för hämtningen och ögonblicksbilderna, också när ett företag som använder MEVO har bett om analysen. Om ett sådant företag anses ansvarigt tillsammans med oss för själva hämtningen har vi avtalat att vi lämnar informationen här och tar emot och besvarar alla frågor och begäranden. Du kan ändå vända dig till vem av oss du vill. Varje företag ansvarar för hur det använder analysen i sitt eget arbete.</li>
+          <li><strong>Ändamål och rättslig grund:</strong> analys av publika webbplatser, med stöd av berättigat intresse (art. 6.1 f). Intresset är att mäta och bedöma struktur och fakta på publika webbplatser för marknadsanalys åt de företag som använder MEVO, och att pröva MEVO:s analys mot verkliga webbplatser.</li>
+          <li><strong>Uppgifter och källa:</strong> namn, roller och kontaktuppgifter som kan stå på en publik webbsida. De finns bara i det råa innehållet under analysen, utom undantagen ovan, som sparas med ögonblicksbilden. Källan är webbplatsen själv.</li>
+          <li><strong>Mottagare och tredje land:</strong> de företag som använder MEVO och analyserar webbplatsen ser fakta och de korta texterna i sina analyser. Begär du tillgång får du veta vilka företag som har fått uppgifter om dig. Där ingår det företag som bad om hämtningen. Vi för inte över uppgifterna till länder utanför EU/EES.</li>
+          <li><strong>Lagring:</strong> det råa innehållet raderas när analysen är klar. Titel och huvudrubrik finns bara i den senaste mätningen. Ögonblicksbilder sparas högst 400 dagar.</li>
+          <li><strong>Dina rättigheter:</strong> du kan begära tillgång, rättelse, radering och begränsning av behandlingen och klaga hos Integritetsskyddsmyndigheten (IMY).</li>
+        </ul>
+        <p><strong>Du har rätt att invända.</strong> Skriv till <a href="mailto:info@bjornmannefred.se">info@bjornmannefred.se</a> och ange sidan. Vi slutar då hämta den, i hela MEVO.</p>
+      </section>
+
+      <section>
+        <h2>Så stänger du ute oss</h2>
+        <p>Lägg in följande i robots.txt:</p>
+        <pre><code>User-agent: MEVO-footprint
+Disallow: /</code></pre>
+        <p>Det går också att använda ett TDM-förbehåll, eller att skriva till <a href="mailto:info@bjornmannefred.se">info@bjornmannefred.se</a>. Vill du tillåta oss trots en regel för <code>*</code>, lägg in en egen grupp för <code>MEVO-footprint</code> med <code>Allow: /</code>.</p>
+      </section>
+    </article>
+
+    <hr>
+
+    <article id="english" lang="en">
+      <h1>MEVO-footprint, the MEVO crawler</h1>
+      <p class="effective-date">Last changed 6 December 2026</p>
+
+      <section>
+        <p>
+          <strong>MEVO-footprint</strong> is the crawler of MEVO, a marketing analysis service under development,
+          run by Björn Mannefred AB (reg. no. 559566-4789). It reads a small, fixed set of public pages on a website
+          and measures structure and facts: titles, headings, structured data, robots.txt, sitemaps and some
+          response headers. The results are used to analyse websites for the companies using MEVO, both their own
+          and other sites they compare themselves with, and in MEVO's own reference cases.
+        </p>
+        <p><strong>User agent:</strong> <code>MEVO-footprint/1.0 (+https://bjornmannefred.se/mevo/crawler/)</code></p>
+      </section>
+
+      <section>
+        <h2>What we respect</h2>
+        <ul>
+          <li><strong>robots.txt</strong> for <code>MEVO-footprint</code> and for <code>*</code>, per RFC 9309. We read it before every fetch and honour <code>Crawl-delay</code>.</li>
+          <li><strong>Text and data mining reservations:</strong> TDMRep, which we read before every fetch, and <code>tdm-reservation</code>, <code>noai</code> and <code>noimageai</code> in meta tags and <code>X-Robots-Tag</code>, which we check on every page before we keep anything from it.</li>
+          <li><strong>The site's terms.</strong> When a site is added, and when our review of it is renewed, we look in its terms for a reservation of text and data mining or a ban on automated retrieval. A person judges unclear cases.</li>
+          <li><strong>Login.</strong> We fetch only what is public without login. If robots.txt requires login or denies access (401 or 403), we do not fetch the site. A page that does so is skipped.</li>
+        </ul>
+        <p>If a reservation covers the whole site, we do not fetch it, and the snapshots we kept from it are deleted across MEVO. If it covers a page or part of the site, we keep nothing from that part.</p>
+      </section>
+
+      <section>
+        <h2>How we fetch</h2>
+        <ul>
+          <li>A measurement reads at most 10 pages, the same pages each time. When a site is added we also read robots.txt, TDMRep, sitemaps and a few terms pages, at most 25 requests.</li>
+          <li>We make at most one request every 5 seconds per site and fetch at most 3 times a day in total, across everyone using MEVO.</li>
+          <li>We fetch a site once and use the measurement for everyone who analyses it.</li>
+          <li>We do not log in, fill in forms or fetch images. We do not follow redirects to other sites, and we do not walk catalogues.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What we keep, and for how long</h2>
+        <ul>
+          <li>Facts and structure, but no body text. We also keep the title and main heading as short text, at most 120 characters, and only from the latest measurement. Older measurements keep only the length and a check value.</li>
+          <li>We keep no personal data from page content, with three exceptions: the business name a site gives in its structured data, which for a sole trader may be the owner's name, the title and main heading, and other names in structured data (for example of a service or a frequently asked question). The last two may contain a name. We use a word list to avoid keeping, as text, titles, headings and such names that mention, for example, health, religion, politics, trade union membership, sexuality or crime. A word list can miss. Write to us and name the page, and we will delete the text and stop fetching the page. Pages about people (staff, authors, careers, contact) are not fetched or are only counted.</li>
+          <li>The raw page content exists only while the analysis runs and is then deleted automatically.</li>
+          <li>Snapshots are kept for at most 400 days. Assessments derived from them (numbers and levels) may remain in the analyses.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Personal data (information under GDPR Art. 14)</h2>
+        <ul>
+          <li><strong>Controller:</strong> Björn Mannefred AB, reg. no. 559566-4789, Jönköping, Sweden, <a href="mailto:info@bjornmannefred.se">info@bjornmannefred.se</a>, is the controller for the fetching and the snapshots, also when a company using MEVO has asked for the analysis. If such a company is considered a joint controller with us for the fetching itself, we have agreed that we provide the information here and receive and answer all questions and requests. You can still contact either of us. Each company is responsible for how it uses the analysis in its own work.</li>
+          <li><strong>Purpose and legal basis:</strong> analysis of public websites, based on legitimate interest (Art. 6(1)(f)). The interest is to measure and assess the structure and facts of public websites for marketing analysis for the companies using MEVO, and to test MEVO's analysis against real websites.</li>
+          <li><strong>Data and source:</strong> names, roles and contact details that may appear on a public web page. They exist only in the raw content during the analysis, except the exceptions above, which are kept with the snapshot. The source is the website itself.</li>
+          <li><strong>Recipients and transfers outside the EU/EEA:</strong> the companies using MEVO that analyse the website see the facts and the short texts in their analyses. If you ask for access, we tell you which companies have received data about you. This includes the company that asked for the fetching. We do not transfer the data to countries outside the EU/EEA.</li>
+          <li><strong>Retention:</strong> the raw content is deleted when the analysis ends. The title and main heading exist only in the latest measurement. Snapshots are kept for at most 400 days.</li>
+          <li><strong>Your rights:</strong> you can ask for access, rectification, erasure and restriction of processing, and complain to the Swedish Authority for Privacy Protection (IMY).</li>
+        </ul>
+        <p><strong>You have the right to object.</strong> Write to <a href="mailto:info@bjornmannefred.se">info@bjornmannefred.se</a> and name the page. We will then stop fetching it, across all of MEVO.</p>
+      </section>
+
+      <section>
+        <h2>How to opt out</h2>
+        <p>Add this to robots.txt:</p>
+        <pre><code>User-agent: MEVO-footprint
+Disallow: /</code></pre>
+        <p>You can also use a TDM reservation, or write to <a href="mailto:info@bjornmannefred.se">info@bjornmannefred.se</a>. To allow us despite a <code>*</code> rule, add a separate group for <code>MEVO-footprint</code> with <code>Allow: /</code>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Björn Mannefred AB</p>
+  </footer>
+</body>
+</html>
